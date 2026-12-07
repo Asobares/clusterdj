@@ -91,7 +91,7 @@ function initBootcamps(overlay) {
     if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
 
-  const open = (id) => {
+  const open = (id, start = 0) => {
     const detail = document.getElementById(`bootcamp-detail-${id}`);
     if (!detail) return;
     photos = detail.dataset.photos.trim().split(/\s+/);
@@ -106,7 +106,7 @@ function initBootcamps(overlay) {
       b.addEventListener('click', () => show(i));
       thumbs.appendChild(b);
     });
-    show(0);
+    show(start);
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
@@ -118,7 +118,7 @@ function initBootcamps(overlay) {
   };
 
   document.querySelectorAll('[data-bootcamp]').forEach(btn => {
-    btn.addEventListener('click', () => open(btn.dataset.bootcamp));
+    btn.addEventListener('click', () => open(btn.dataset.bootcamp, Number(btn.dataset.start) || 0));
   });
   overlay.querySelector('.bc-prev').addEventListener('click', () => show(index - 1));
   overlay.querySelector('.bc-next').addEventListener('click', () => show(index + 1));
